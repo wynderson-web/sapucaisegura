@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projeto de Monitoramento Colaborativo para o Carnaval 2026 - Rua Sapucaí, Belo Horizonte">
+    <meta name="author" content="Polícia Militar de Minas Gerais">
+    <meta property="og:title" content="Carnaval Seguro na Rua Sapucaí">
+    <title>Carnaval Seguro na Rua Sapucaí</title>
+    
+    <!-- Estilos inline básicos - serão expandidos -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+        
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .highlight {
+            color: #fbbf24;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .location {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .stats-container {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 1rem;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fbbf24;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-badge {
+            color: #7c3aed;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .section-description {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .card-text {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .badge-list {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .badge-item {
+            background: #f3f4f6;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-text {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .contact-info {
+            margin: 2rem 0;
+        }
+        
+        .emergency {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="badge">
+            🛡️ POLÍCIA MILITAR DE MINAS GERAIS
+        </div>
+        
+        <h1>
+            Carnaval <span class="highlight">Seguro</span><br>
+            na Rua Sapucaí
+        </h1>
+        
+        <p class="subtitle">
+            Projeto de Monitoramento Colaborativo para o <span class="highlight">Carnaval 2026</span>
+        </p>
+        <p class="location">
+            Bairro Floresta • Belo Horizonte
+        </p>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number">📹 31</div>
+                <div class="stat-label">Câmeras</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-number">24h</div>
+                <div class="stat-label">Monitoramento</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-number">2026</div>
+                <div class="stat-label">Carnaval</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Placa Oficial do Projeto -->
+    <section style="background: #f9fafb; padding: 3rem 2rem;">
+        <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+            <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                <img src="Placa_Rua_sapucai.jpg" alt="Placa Oficial - Base de Segurança Comunitária Conectada - Sapucaí Segura" style="width: 100%; max-width: 900px; height: auto; border-radius: 0.5rem;">
+                <p style="margin-top: 1.5rem; color: #666; font-size: 0.95rem;">
+                    Placa oficial instalada na Rua Sapucaí - Base de Segurança Comunitária Conectada
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Objetivos -->
+    <section>
+        <div class="section-header">
+            <p class="section-badge">Nossos Objetivos</p>
+            <h2 class="section-title">
+                Segurança para <span class="highlight">Todos</span>
+            </h2>
+            <p class="section-description">
+                Um projeto integrado que une tecnologia, comunidade e forças de segurança para um carnaval tranquilo
+            </p>
+        </div>
+        
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🎥</div>
+                <h3 class="card-title">Monitoramento 24h</h3>
+                <p class="card-text">
+                    Vigilância contínua durante todo o período do carnaval com câmeras de alta resolução.
+                </p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">🎭</div>
+                <h3 class="card-title">Proteção aos Foliões</h3>
+                <p class="card-text">
+                    Segurança preventiva para milhares de pessoas que celebram na Rua Sapucaí.
+                </p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">🤝</div>
+                <h3 class="card-title">Integração Colaborativa</h3>
+                <p class="card-text">
+                    Parceria entre Polícia Militar, comércio local e moradores do bairro.
+                </p>
+            </div>
+            
+
+        </div>
+    </section>
+    
+    <!-- Em Números -->
+    <section style="background: #f9fafb;">
+        <div class="section-header">
+            <p class="section-badge">Em Números</p>
+            <h2 class="section-title">
+                O Projeto em <span class="highlight">Dados</span>
+            </h2>
+            <p class="section-description">
+                Infraestrutura completa para garantir a segurança de todos durante o Carnaval 2026
+            </p>
+        </div>
+        
+        <div class="grid-3">
+            <div class="card">
+                <h3 class="card-title">📹 31 Câmeras de Segurança</h3>
+                <p class="card-text">Posicionadas estrategicamente</p>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">🛣️ Rua Sapucaí - Floresta</h3>
+                <p class="card-text">100% de Cobertura do Percurso</p>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">🤝 Parceiros Integrados</h3>
+                <p class="card-text">PM, RealData Telecom, Comércio e Moradores</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem; font-size: 1.1rem; color: #666;">
+            ⏰ Monitoramento 24 horas durante todo o período do Carnaval
+        </div>
+    </section>
+    
+    <!-- Área de Cobertura -->
+    <section>
+        <div class="section-header">
+            <p class="section-badge">Área de Cobertura</p>
+            <h2 class="section-title">
+                Cobertura <span class="highlight">Estratégica</span>
+            </h2>
+            <p class="section-description">
+                31 câmeras distribuídas em pontos críticos da Rua Sapucaí e adjacências
+            </p>
+        </div>
+        
+        <!-- Mapa de Cobertura -->
+        <div style="background: white; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); margin-bottom: 2rem;">
+            <img src="mapa_de_cameras.jpg" alt="Mapa de cobertura das câmeras - Rua Sapucaí" style="width: 100%; height: auto; border-radius: 0.5rem;">
+            <p style="margin-top: 1rem; text-align: center; color: #666; font-size: 0.95rem;">
+                📍 Distribuição das 31 câmeras ao longo da Rua Sapucaí e adjacências
+            </p>
+        </div>
+        
+        <div class="card">
+            <h3 class="card-title">📍 31 Pontos Monitorados</h3>
+            <div class="badge-list">
+                <span class="badge-item">✓ Toda extensão da Rua Sapucaí</span>
+                <span class="badge-item">✓ Cruzamentos estratégicos</span>
+                <span class="badge-item">✓ Saídas e pontos de dispersão</span>
+                <span class="badge-item">✓ Proximidades de bares e restaurantes</span>
+            </div>
+        </div>
+        
+        <div style="margin-top: 2rem; text-align: center;">
+            <h4 class="card-title">📍 Localização</h4>
+            <p class="card-text">Rua Sapucaí, Bairro Floresta<br>Belo Horizonte - MG</p>
+        </div>
+    </section>
+    
+    <!-- Rede Colaborativa -->
+    <section style="background: #f9fafb;">
+        <div class="section-header">
+            <p class="section-badge">Rede Colaborativa</p>
+            <h2 class="section-title">
+                Quem <span class="highlight">Participa</span>
+            </h2>
+            <p class="section-description">
+                Uma rede integrada de parceiros trabalhando juntos pela segurança dos foliões
+            </p>
+        </div>
+        
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🚔</div>
+                <h3 class="card-title">Polícia Militar</h3>
+                <p class="card-text" style="font-weight: 600; margin-bottom: 1rem;">PMMG - 1º BPM - 11ª CIA</p>
+                <p class="card-text">
+                    Coordenação e resposta rápida a ocorrências. Acesso às imagens em tempo real para ação imediata.
+                </p>
+                <div class="badge-list">
+                    <span class="badge-item">⚡ Resposta imediata</span>
+                    <span class="badge-item">🚨 Patrulhamento orientado</span>
+                    <span class="badge-item">🛡️ Prevenção ativa</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">🏪</div>
+                <h3 class="card-title">Comércio Local</h3>
+                <p class="card-text" style="font-weight: 600; margin-bottom: 1rem;">Estabelecimentos da região</p>
+                <p class="card-text">
+                    Compartilhamento de câmeras e monitoramento colaborativo da área comercial.
+                </p>
+                <div class="badge-list">
+                    <span class="badge-item">🏢 Proteção patrimonial</span>
+                    <span class="badge-item">👥 Segurança aos clientes</span>
+                    <span class="badge-item">📈 Valorização da região</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">🏘️</div>
+                <h3 class="card-title">Moradores</h3>
+                <p class="card-text" style="font-weight: 600; margin-bottom: 1rem;">Comunidade Floresta</p>
+                <p class="card-text">
+                    Acesso às imagens de suas ruas, contribuindo para um bairro mais seguro durante a festa.
+                </p>
+                <div class="badge-list">
+                    <span class="badge-item">😌 Tranquilidade</span>
+                    <span class="badge-item">👀 Vigilância comunitária</span>
+                    <span class="badge-item">📱 QR Code de acesso</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Benefícios -->
+    <section>
+        <div class="section-header">
+            <p class="section-badge">Benefícios</p>
+            <h2 class="section-title">
+                Por que <span class="highlight">Importa</span>
+            </h2>
+            <p class="section-description">
+                Os benefícios do monitoramento colaborativo para todos os envolvidos
+            </p>
+        </div>
+        
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🚫</div>
+                <h3 class="card-title">Prevenção de Crimes</h3>
+                <p class="card-text">
+                    A presença visível de câmeras inibe a ação de criminosos e reduz ocorrências.
+                </p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3 class="card-title">Resposta Rápida</h3>
+                <p class="card-text">
+                    Em caso de incidentes, a PM pode agir imediatamente com informações precisas.
+                </p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">👁️</div>
+                <h3 class="card-title">Vigilância Contínua</h3>
+                <p class="card-text">
+                    Monitoramento 24h durante todo o período do carnaval, sem interrupções.
+                </p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">🏠</div>
+                <h3 class="card-title">Segurança Patrimonial</h3>
+                <p class="card-text">
+                    Proteção para veículos e propriedades dos moradores e comerciantes.
+                </p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">😊</div>
+                <h3 class="card-title">Bem-estar dos Foliões</h3>
+                <p class="card-text">
+                    Ambiente mais seguro para que todos possam curtir a festa com tranquilidade.
+                </p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">🕊️</div>
+                <h3 class="card-title">Carnaval de Paz</h3>
+                <p class="card-text">
+                    Colaboração entre comunidade e PM para uma festa alegre e sem problemas.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="badge">
+            🛡️ POLÍCIA MILITAR DE MINAS GERAIS
+        </div>
+        
+        <h2 class="footer-title">
+            Juntos por um <span class="highlight">Carnaval Seguro</span>
+        </h2>
+        
+        <p class="footer-text">
+            A parceria entre Polícia Militar, comércio e comunidade é a chave para uma festa alegre e tranquila.
+        </p>
+        
+        <div class="contact-info">
+            <h3 style="margin-bottom: 0.5rem;">Contato</h3>
+            <p>1º Batalhão de Polícia Militar</p>
+            <p class="emergency">📞 190 - Emergência</p>
+        </div>
+        
+        <p style="margin-top: 2rem; opacity: 0.8;">
+            🛡️ Presença que Protege
+        </p>
+        
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">
+            Carnaval 2026 • Rua Sapucaí • Bairro Floresta • Belo Horizonte - MG
+        </p>
+    </footer>
+    
+    <!-- Botão Export PDF (pode ser implementado com JavaScript) -->
+    <button onclick="window.print()" style="position: fixed; bottom: 20px; right: 20px; background: #7c3aed; color: white; border: none; padding: 1rem 2rem; border-radius: 50px; cursor: pointer; font-weight: 600; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        🖨️ Exportar para PDF
+    </button>
+</body>
+</html>
